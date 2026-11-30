@@ -6,7 +6,7 @@ import (
 
 	"github.com/cjbearman/wizcontrol/pkg/wizcontrol/common"
 	"github.com/cjbearman/wizcontrol/pkg/wizcontrol/validator"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 var IDReg = regexp.MustCompile(`^[a-z0-9\-_]+$`)

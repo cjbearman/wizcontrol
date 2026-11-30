@@ -76,7 +76,7 @@ lights:
   - id: front_flood_lr
     name: Front Flood LR
     ip: 192.168.20.56
-    groups: [ "outside_lights", "front_of_house", "front_flood", "flood_right" ]
+    groups: [ "outside_lights", "front_of_house", "front_flood", "flood_left" ]
   - id: front_flood_cl
     name: Front Flood CL
     ip: 192.168.20.12
@@ -308,6 +308,8 @@ scenes:
         color: red
       - targets: [ flood_left, flood_center, porch_carriage_lights, patio_wall ]
         color: green
+      - targets: patio_string
+        color: xmas_dynamic
     group: outside_lights
   - name: patriotic
     elements:

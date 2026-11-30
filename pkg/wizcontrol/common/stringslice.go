@@ -31,7 +31,7 @@ func (s *StringSlice) UnmarshalYAML(value *yaml.Node) error {
 		return nil
 
 	default:
-		return fmt.Errorf("line %d: cannot unmarshal %s into StringSlice", value.Line, value.ShortTag())
+		return fmt.Errorf("line %d: cannot unmarshal %s into StringSlice, kind is %v", value.Line, value.ShortTag(), value.Kind)
 	}
 }
 

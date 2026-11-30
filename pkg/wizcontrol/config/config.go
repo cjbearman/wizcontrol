@@ -16,7 +16,7 @@ import (
 	"github.com/cjbearman/wizcontrol/pkg/wizcontrol/component/mqtt"
 	"github.com/cjbearman/wizcontrol/pkg/wizcontrol/component/scene"
 	"github.com/cjbearman/wizcontrol/pkg/wizcontrol/component/system"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 // ConfigYAML represents the configuration as defined in the YAML file.
