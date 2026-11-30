@@ -35,15 +35,8 @@ mqtt:
   # server_certs: "server.crt"
 
 home_assistant:
-  # Set the topic used by homeassistant, defaults to "homeassistant" as one would expect
   home_assistant_topic: "homeassistant"
-
-  # Lights changed through MQTT operations will lock out from scene control for the
-  # specified period, unless otherwise stated in the light setting itself
   default_lock_for: day
-
-  # Set always_available true (default false) if you want the light to show up as available
-  # in HA, even when not pingable. By default, the light will go unavailable when non-pingable.
   always_available: true
 
 # If any of your lights have MAC addresses configured instead of IPs, they will need discovery
@@ -82,7 +75,7 @@ lights:
   - id: front_flood_lr
     name: Front Flood LR
     ip: 192.168.20.56
-    groups: [ "outside_lights", "front_of_house", "front_flood", "flood_right" ]
+    groups: [ "outside_lights", "front_of_house", "front_flood", "flood_left" ]
   - id: front_flood_cl
     name: Front Flood CL
     ip: 192.168.20.12
@@ -330,6 +323,8 @@ scenes:
         color: red
       - targets: [ flood_left, flood_center, porch_carriage_lights, patio_wall ]
         color: green
+      - targets: patio_string
+        color: xmas_dynamic
     group: outside_lights
   - name: patriotic
     elements:
