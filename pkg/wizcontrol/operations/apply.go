@@ -113,6 +113,7 @@ func ApplyScenes(cnf *config.Config, scenes []*scene.Scene) {
 			logger.Warnf("Failed to parse color settings from %q: %v", color, err)
 			continue
 		}
+
 		if color.Value() != c.Off && light.ShouldAutoTurnOn() {
 			settings.On()
 		}
