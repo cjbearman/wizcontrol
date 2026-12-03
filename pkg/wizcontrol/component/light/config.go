@@ -13,12 +13,13 @@ var IDReg = regexp.MustCompile(`^[a-z0-9\-_]+$`)
 
 // ConfigYAML is the YAML representation of a light configuration
 type ConfigYAML struct {
-	Name      string             `yaml:"name"`
-	ID        string             `yaml:"id"`
-	IP        string             `yaml:"ip"`
-	MAC       string             `yaml:"mac"`
-	Groups    common.StringSlice `yaml:"groups"`
-	HALockFor string             `yaml:"ha_lock_for"`
+	Name       string             `yaml:"name"`
+	ID         string             `yaml:"id"`
+	IP         string             `yaml:"ip"`
+	MAC        string             `yaml:"mac"`
+	Groups     common.StringSlice `yaml:"groups"`
+	HALockFor  string             `yaml:"ha_lock_for"`
+	AutoTurnOn *bool              `yaml:"auto_turn_on"`
 }
 
 // UnmarshalYAML implements the yaml.Unmarshaler interface for ConfigYAML
@@ -58,6 +59,13 @@ func (c *ConfigYAML) UnmarshalYAML(value *yaml.Node) error {
 
 	if err := validator.ValidateStr(alias.HALockFor, &c.HALockFor, validator.For, false); err != nil {
 		return fmt.Errorf("light %q, field ha_lock_for: %w", alias.Name, err)
+	}
+
+	if alias.AutoTurnOn != nil {
+		c.AutoTurnOn = alias.AutoTurnOn
+	} else {
+		defaultAutoTurnOn := true
+		c.AutoTurnOn = &defaultAutoTurnOn
 	}
 
 	return nil

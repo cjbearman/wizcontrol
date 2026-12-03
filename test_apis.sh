@@ -1,5 +1,5 @@
 #!/bin/bash
-ENDPOINT="http://localhost:12120"
+ENDPOINT="http://10.0.0.4:12120"
 CT="Content-Type: application/json"
 AC="Accept: application/json"
 
@@ -20,6 +20,13 @@ if [ "$1" == "lock_office_multi" ]; then
 	-d '{"targets":["office_lights"],"for":"5s","color":["#00ff00", "#ff0000", "#0000ff"]}'
 	exit 1
 fi
+
+if [ "$1" == "xmas" ]; then
+	curl -v ${ENDPOINT}/addscenes -H "${CT}" -H "${AC}" \
+	-d '{"scenes":"xmas","clear_existing":true,"for":"10m"}'
+	exit 1
+fi
+
 	
 
 if [ "$1" == "office_blue" ]; then

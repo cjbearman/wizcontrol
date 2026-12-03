@@ -36,6 +36,7 @@ type Light struct {
 	deviceLock                 sync.Mutex
 	raw                        *RawColor
 	haLockFor                  string
+	autoTurnOn                 bool
 }
 
 // Build constructs the Lights and LightGroups from the given configuration YAML
@@ -95,6 +96,7 @@ func Build(cfg *[]ConfigYAML) (Lights, LightGroups, error) {
 			device:              d,
 			haLockFor:           l.HALockFor,
 			id:                  l.ID,
+			autoTurnOn:          *l.AutoTurnOn,
 		}
 	}
 
@@ -301,4 +303,8 @@ func (l *Light) HALockFor() string {
 
 func (l *Light) ID() string {
 	return l.id
+}
+
+func (l *Light) ShouldAutoTurnOn() bool {
+	return l.autoTurnOn
 }
