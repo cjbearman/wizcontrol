@@ -91,6 +91,13 @@ func ApplyScenes(cnf *config.Config, scenes []*scene.Scene) {
 			continue
 		}
 
+		// Skip lights that are off and programmed not to turn on automatically
+		if !light.On() && !light.ShouldAutoTurnOn() {
+			logger.Debugf("Light is off and not set to auto turn on, skipping")
+			sendLightStatus(cnf, cnf.Bus, light)
+			continue
+		}
+
 		// Skip lights that are already off if the intended color is also off
 		if !light.On() && color.Value() == c.Off {
 			logger.Debugf("Light is off and intended color is off, skipping")
@@ -114,7 +121,7 @@ func ApplyScenes(cnf *config.Config, scenes []*scene.Scene) {
 			continue
 		}
 
-		if color.Value() != c.Off && light.ShouldAutoTurnOn() {
+		if color.Value() != c.Off {
 			settings.On()
 		}
 
