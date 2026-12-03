@@ -33,6 +33,7 @@ type LightAttributes struct {
 	IP                  string     `json:"ip,omitempty"`
 	MAC                 string     `json:"mac,omitempty"`
 	On                  bool       `json:"on"`
+	AutoOn              bool       `json:"auto_on"`
 	ProgrammedColorName string     `json:"programmed_color_name"`
 	ProgrammedColor     string     `json:"programmed_color"`
 	ActualColorName     string     `json:"actual_color_name"`
@@ -159,6 +160,7 @@ func BuildLightStatus(cnf *config.Config, l *light.Light) LightStatus {
 			LastRSSI:            l.LastRSSI(),
 			AvgRSSI:             l.AverageRSSI(),
 			Online:              l.Available(),
+			AutoOn:              l.ShouldAutoTurnOn(),
 		},
 		HA: ha,
 	}
