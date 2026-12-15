@@ -15,6 +15,7 @@ type SceneElement struct {
 type SceneInfo struct {
 	Name          string         `json:"name"`
 	SceneElements []SceneElement `json:"elements"`
+	Group         string         `json:"group,omitempty"`
 }
 
 // ScenesResponse represents the response payload for a request to list available scenes.
@@ -38,6 +39,7 @@ func HandleScenesRequest(cnf *config.Config) []byte {
 		resp = append(resp, SceneInfo{
 			Name:          name,
 			SceneElements: els,
+			Group:         cnf.Scenes[name].GetGroup(),
 		})
 	}
 

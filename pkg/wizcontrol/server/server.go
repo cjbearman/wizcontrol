@@ -67,6 +67,7 @@ func NewServer(cnf *config.Config) *Server {
 	mux.HandleFunc("GET /holidays", srv.intercept(srv.holidaysHandler))
 	mux.HandleFunc("GET /scenes", srv.intercept(srv.scenesHandler))
 	mux.HandleFunc("POST /restart", srv.intercept(srv.restartHandler))
+	mux.HandleFunc("GET /scenes/list", srv.intercept(srv.sceneListHandler))
 
 	return srv
 

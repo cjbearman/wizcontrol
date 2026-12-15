@@ -28,9 +28,26 @@ if [ "$1" == "xmas" ]; then
 fi
 
 	
+if [ "$1" == "wx_extreme" ]; then
+	curl -v ${ENDPOINT}/addscenes -H "${CT}" -H "${AC}" \
+	-d '{"scenes":["wx_extreme"],"clear_existing":true,"for":"1m"}'
+	exit 1
+fi
+
+if [ "$1" == "wx_severe" ]; then
+	curl -v ${ENDPOINT}/addscenes -H "${CT}" -H "${AC}" \
+	-d '{"scenes":["wx_severe"],"clear_existing":true,"for":"1m"}'
+	exit 1
+fi
+
+if [ "$1" == "wx_off" ]; then
+	curl -v ${ENDPOINT}/delscenes -H "${CT}" -H "${AC}" \
+	-d '{"groups":["wx"]}'
+	exit 1
+fi
+
 
 if [ "$1" == "office_blue" ]; then
-
 	curl -v ${ENDPOINT}/addscenes -H "${CT}" -H "${AC}" \
 	-d '{"scenes":["office_blueish"],"clear_existing":true,"for":"1m"}'
 	exit 1
@@ -60,5 +77,6 @@ if [ "$1" == "pause" ]; then
 	curl -v ${ENDPOINT}/pause -H "${CT}" -H "${AC}" -X POST 
 	exit 1
 fi
+
 
 echo "provide a valid type"

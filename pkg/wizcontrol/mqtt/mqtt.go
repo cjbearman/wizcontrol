@@ -37,6 +37,7 @@ const (
 	topicHolidays      = "holidays"
 	topicRestart       = "restart"
 	topicHomeAssistant = "test"
+	topicSceneList     = "scenes/list"
 )
 
 // Instance holds the singleton instance of the MQTT integration
