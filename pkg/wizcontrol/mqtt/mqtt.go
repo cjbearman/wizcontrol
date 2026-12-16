@@ -21,23 +21,24 @@ import (
 // these are all housed underneath the primary topic and thus are not considered
 // fully qualified names
 const (
-	topicLock          = "lock"
-	topicUnlock        = "unlock"
-	topicAddScene      = "addscenes"
-	topicDelScene      = "delscenes"
-	topicReset         = "reset"
-	topicPause         = "pause"
-	topicUnpause       = "unpause"
-	topicScenes        = "scenes"
-	topicColors        = "colors"
-	topicTargets       = "targets"
-	topicSceneGroups   = "scenegroups"
-	topicLightGroups   = "lightgroups"
-	topicCalendars     = "calendars"
-	topicHolidays      = "holidays"
-	topicRestart       = "restart"
-	topicHomeAssistant = "test"
-	topicSceneList     = "scenes/list"
+	topicLock            = "lock"
+	topicUnlock          = "unlock"
+	topicAddScene        = "addscenes"
+	topicDelScene        = "delscenes"
+	topicReset           = "reset"
+	topicPause           = "pause"
+	topicUnpause         = "unpause"
+	topicScenes          = "scenes"
+	topicColors          = "colors"
+	topicTargets         = "targets"
+	topicSceneGroups     = "scenegroups"
+	topicSceneGroupsList = "scenegroups/list"
+	topicLightGroups     = "lightgroups"
+	topicCalendars       = "calendars"
+	topicHolidays        = "holidays"
+	topicRestart         = "restart"
+	topicHomeAssistant   = "test"
+	topicSceneList       = "scenes/list"
 )
 
 // Instance holds the singleton instance of the MQTT integration
@@ -171,6 +172,7 @@ func (m *Mqtt) connectHandler(client mqtt.Client) {
 	// Publish initial scenes, scenegroups, lightgroups, colors and targets
 	client.Publish(fmt.Sprintf("%s/%s", m.MqttTopic, topicScenes), 1, m.cnf.MQTT.ShouldRetainMessages(), rpc.HandleScenesRequest(m.cnf)).Wait()
 	client.Publish(fmt.Sprintf("%s/%s", m.MqttTopic, topicSceneGroups), 1, m.cnf.MQTT.ShouldRetainMessages(), rpc.HandleSceneGroupsRequest(m.cnf)).Wait()
+	client.Publish(fmt.Sprintf("%s/%s", m.MqttTopic, topicSceneGroupsList), 1, m.cnf.MQTT.ShouldRetainMessages(), rpc.HandleSceneGroupsListRequest(m.cnf)).Wait()
 	client.Publish(fmt.Sprintf("%s/%s", m.MqttTopic, topicLightGroups), 1, m.cnf.MQTT.ShouldRetainMessages(), rpc.HandleLightGroupsRequest(m.cnf)).Wait()
 	client.Publish(fmt.Sprintf("%s/%s", m.MqttTopic, topicColors), 1, m.cnf.MQTT.ShouldRetainMessages(), rpc.HandleColorsRequest(m.cnf)).Wait()
 	client.Publish(fmt.Sprintf("%s/%s", m.MqttTopic, topicTargets), 1, m.cnf.MQTT.ShouldRetainMessages(), rpc.HandleTargetsRequest(m.cnf)).Wait()

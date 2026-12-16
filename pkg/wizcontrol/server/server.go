@@ -53,6 +53,7 @@ func NewServer(cnf *config.Config) *Server {
 
 	mux.HandleFunc("GET /", srv.intercept(srv.statusHandler))
 	mux.HandleFunc("GET /scenegroups", srv.intercept(srv.scenegroupsHandler))
+	mux.HandleFunc("GET /scenegroups/list", srv.intercept(srv.sceneGroupsListHandler))
 	mux.HandleFunc("GET /lightgroups", srv.intercept(srv.lightgroupsHandler))
 	mux.HandleFunc("GET /colors", srv.intercept(srv.colorsHandler))
 	mux.HandleFunc("GET /targets", srv.intercept(srv.targetsHandler))
