@@ -2,6 +2,7 @@ package rpc
 
 import (
 	"encoding/json"
+	"slices"
 
 	"github.com/cjbearman/wizcontrol/pkg/wizcontrol/config"
 )
@@ -13,6 +14,8 @@ func HandleSceneGroupsListRequest(cnf *config.Config) []byte {
 	for name := range cnf.SceneGroups {
 		resp = append(resp, name)
 	}
+
+	slices.Sort(resp)
 
 	jResp, _ := json.Marshal(resp)
 	return jResp
