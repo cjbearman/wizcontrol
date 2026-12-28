@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"reflect"
 	"time"
 
 	"github.com/cjbearman/wizcontrol/pkg/wizcontrol/common"
@@ -29,6 +30,8 @@ type State struct {
 	LightLocks []LockState  `json:"light_locks"`
 	SceneLocks []SceneState `json:"scene_locks"`
 }
+
+var lastState State
 
 // WriteState writes the current state to the state recovery file.
 func WriteState(cnf *config.Config) error {
@@ -61,6 +64,12 @@ func WriteState(cnf *config.Config) error {
 		})
 	}
 
+	if reflect.DeepEqual(state, lastState) {
+		logger.Info("No need to update state, nothing has changed")
+		return nil
+	}
+	lastState = state
+
 	filename_tmp := cnf.System.StateFile() + ".tmp"
 
 	fp, err := os.Create(filename_tmp)
@@ -84,6 +93,7 @@ func WriteState(cnf *config.Config) error {
 		return fmt.Errorf("failed to rename temporary state file %q to %q: %v", filename_tmp, cnf.System.StateFile(), err)
 	}
 
+	logger.Info("Persisted state has been updated")
 	return nil
 }
 
