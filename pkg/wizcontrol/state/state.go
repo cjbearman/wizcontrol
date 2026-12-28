@@ -65,7 +65,7 @@ func WriteState(cnf *config.Config) error {
 	}
 
 	if reflect.DeepEqual(state, lastState) {
-		logger.Info("No need to update state, nothing has changed")
+		logger.Debug("No need to update state, nothing has changed")
 		return nil
 	}
 	lastState = state
